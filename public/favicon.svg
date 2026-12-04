@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <polygon points="11,3 53,3 61,11 61,53 53,61 11,61 3,53 3,11" fill="#0E100D" stroke="#A6F016" stroke-opacity="0.65" stroke-width="2" />
+  <g>
+    <polygon points="32,11 50,21.5 50,42.5 32,53 14,42.5 14,21.5" stroke="#A6F016" stroke-width="4.5" fill="none" />
+    <animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="8s" repeatCount="indefinite" />
+  </g>
+  <path d="M24 20H37L41 24V31L37 35H29.5V44H24V20ZM29.5 25V30H35.5V25H29.5Z" fill="#BBFD6A" />
+</svg>
