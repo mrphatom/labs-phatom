@@ -14,40 +14,44 @@ const WORKS = [
   {
     title: 'Gadgets Store',
     tags: 'E-COMMERCE • REACT • STOREFRONT',
-    alt: 'Gadgets Store — responsive React & TypeScript e-commerce storefront designed by Phatom Studio',
+    summary: 'Hardware retail storefront with instant product filtering, clean cart architecture, and mobile-first checkout flow.',
+    alt: 'Gadgets Store — bespoke React & TypeScript hardware e-commerce storefront designed by Phatom Labs',
     href: 'https://github.com/mrphatom/GadgetsStore-',
-    src: '/assets/works/2.png',
-    depthMap: '/assets/works/depth2.png',
+    src: '/assets/showcase/gadgets-store.webp',
+    depthMap: '/assets/showcase/gadgets-store-depth.webp',
     align: 'left' as const,
     tracking: 'tracking-wide',
   },
   {
     title: 'Haywhy Showroom',
     tags: 'PROPERTY • MOTION • WEB DESIGN',
-    alt: 'Haywhy Constructions Showroom — property listing website with custom motion choreography',
+    summary: 'Architectural residence showcase pairing editorial Swiss grids with fluid scroll choreography and direct enquiry routing.',
+    alt: 'Haywhy Constructions Showroom — architectural property website engineered with custom motion choreography',
     href: 'https://github.com/mrphatom/haywhyconstructions',
-    src: '/assets/works/th1.webp',
-    depthMap: '/assets/works/dep1.png',
+    src: '/assets/showcase/haywhy-showroom.webp',
+    depthMap: '/assets/showcase/haywhy-showroom-depth.webp',
     align: 'right' as const,
     tracking: '',
   },
   {
     title: 'Orbit Utility',
     tags: 'INTERACTIVE • CANVAS • UI',
-    alt: 'Orbit Utility — minimalist radial focal web application built with HTML5 Canvas and Tailwind CSS',
+    summary: 'Precision radial focus instrument built with 60fps HTML5 Canvas rendering and zero-jank state updates.',
+    alt: 'Orbit Utility — minimalist radial focal timer web app built with HTML5 Canvas and Tailwind CSS',
     href: 'https://github.com/mrphatom/orbittimer',
-    src: '/assets/works/th2.png',
-    depthMap: '/assets/works/dep2.png',
+    src: '/assets/showcase/orbit-utility.webp',
+    depthMap: '/assets/showcase/orbit-utility-depth.webp',
     align: 'left' as const,
     tracking: 'tracking-wide',
   },
   {
     title: 'Phatom Studio',
     tags: 'WEB DESIGN • SYSTEMS • 3D',
-    alt: 'Phatom Studio — founder-led web design, design systems, and interactive 3D engineering portfolio',
+    summary: 'Interactive design-engineering system uniting procedural Three.js geometry, semantic tokens, and kinetic typography.',
+    alt: 'Phatom Studio — founder-led web design, design systems, and procedural 3D WebGL engineering showcase',
     href: 'https://phatom.dev/',
-    src: '/assets/works/th3.png',
-    depthMap: '/assets/works/dep3.png',
+    src: '/assets/showcase/phatom-studio.webp',
+    depthMap: '/assets/showcase/phatom-studio-depth.webp',
     align: 'right' as const,
     tracking: '',
   },
@@ -98,7 +102,7 @@ export function FeaturedWorkSection() {
       <div className="h-fit pb-[10vh] relative overflow-clip w-full bg-lime-400 px-0 max-md:px-[6vw]">
         <FallText variant="black">
           <h2 className="text-[16vw] text-center md:text-[8vw] leading-none font-semibold font-display uppercase">
-            FEATURED WORK
+            SELECTED BUILDS
           </h2>
         </FallText>
 
@@ -169,7 +173,7 @@ export function FeaturedWorkSection() {
                   className="w-full h-full"
                 />
               </a>
-              <div className="mt-4 px-2 w-full flex justify-between items-center">
+              <div className="mt-4 px-2 w-full flex justify-between items-baseline gap-4">
                 <FallText variant="black">
                   <h3
                     className={`text-[2vw] max-md:text-[6vw] ${work.tracking} font-semibold font-display uppercase`}
@@ -178,11 +182,14 @@ export function FeaturedWorkSection() {
                   </h3>
                 </FallText>
                 <RevealText variant="black">
-                  <p className="text-[1.3vw] max-md:text-[4vw] font-sans text-black mt-1">
+                  <p className="text-[1.1vw] max-md:text-[3.5vw] font-sans font-medium text-black/80 mt-1">
                     {work.tags}
                   </p>
                 </RevealText>
               </div>
+              <p className="px-2 mt-1.5 text-sm md:text-[0.95vw] font-sans text-black/75 leading-snug max-w-[92%]">
+                {work.summary}
+              </p>
             </div>
           ))}
         </div>
@@ -190,21 +197,21 @@ export function FeaturedWorkSection() {
         {/* Curiosity CTA Block */}
         <div className="w-full mt-[10vw] px-[3vw] max-md:px-0 relative z-[110]">
           <FallText variant="black">
-            <h2 className="text-[12vw] md:text-[8vw] w-full md:w-[50%] leading-none font-semibold font-display uppercase">
-              Every site we ship is engineered to convert
+            <h2 className="text-[12vw] md:text-[8vw] w-full md:w-[54%] leading-none font-semibold font-display uppercase">
+              Ready to outgrow a template website?
             </h2>
           </FallText>
 
-          <div className="w-full md:w-[35%] ml-auto mt-[5vh] md:mt-0">
+          <div className="w-full md:w-[36%] ml-auto mt-[5vh] md:mt-0">
             <RevealText variant="black">
-              <p className="text-[4vw] md:text-[1.3vw] font-sans max-md:leading-tight text-black">
-                Whether you need a fresh conversion-focused website or targeted upgrades to your
-                existing service pages, we map the path cleanly before writing a line of code.
-                One point of contact from first review to launch.
+              <p className="text-[4vw] md:text-[1.28vw] font-sans max-md:leading-tight text-black">
+                Whether you need a fresh conversion-focused build or surgical upgrades to your
+                existing service pages, Phatom Labs maps the architecture cleanly before a line of
+                code is written. One engineer from teardown to launch.
               </p>
             </RevealText>
             <AppLink href="/contact">
-              <ParticleButton className="mt-[3vh] bg-black text-white">Start Your Site</ParticleButton>
+              <ParticleButton className="mt-[3vh] bg-black text-white">Start Your Build</ParticleButton>
             </AppLink>
           </div>
         </div>

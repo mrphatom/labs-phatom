@@ -1,11 +1,13 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Center, useGLTF } from '@react-three/drei';
+import { Center } from '@react-three/drei';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { AppLink } from '../context/RouterContext';
 import { CurtainTransition } from './CurtainTransition';
+import { usePhatomEmblemGeometries } from './PhatomEmblem3D';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -90,7 +92,7 @@ const VORTEX_FRAG = /* glsl */ `
     float coreGlow = 1.0 - smoothstep(0.0, 0.5, radius);
 
     vec3 radiant = uEmissionColor * fieldMag * uEmissionMultiplier * coreGlow;
-    vec3 limeTint = vec3(0.5, 1.0, 0.0);
+    vec3 limeTint = vec3(0.54, 1.0, 0.05);
     vec3 col = mix(radiant * limeTint, vec3(0.0), mask);
 
     gl_FragColor = vec4(col, 1.0 - mask);
@@ -104,46 +106,67 @@ function MetallicFinaleLogo({
   scaleProgressRef: React.MutableRefObject<number>;
   scrollVelocityRef: React.MutableRefObject<number>;
 }) {
-  const meshRef = useRef<THREE.Group>(null);
+  const groupRef = useRef<THREE.Group>(null);
   const rotAccRef = useRef(0);
-  const { scene } = useGLTF('/model/logo_11.glb');
+  const geometries = usePhatomEmblemGeometries();
 
-  const metallicClone = useMemo(() => {
-    const clone = scene.clone(true);
-    clone.traverse((child) => {
-      if ((child as THREE.Mesh).isMesh) {
-        (child as THREE.Mesh).material = new THREE.MeshPhysicalMaterial({
-          color: new THREE.Color('green'),
-          roughness: 0.2,
-          metalness: 1,
-        });
-      }
+  const materials = useMemo(() => {
+    const outerMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#228b22'),
+      emissive: new THREE.Color('#072b0c'),
+      emissiveIntensity: 0.4,
+      roughness: 0.18,
+      metalness: 0.88,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.1,
     });
-    return clone;
-  }, [scene]);
+    const innerMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#0c1f0e'),
+      roughness: 0.24,
+      metalness: 0.92,
+      clearcoat: 0.6,
+    });
+    const coreMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#84e116'),
+      emissive: new THREE.Color('#1a3d05'),
+      emissiveIntensity: 0.45,
+      roughness: 0.15,
+      metalness: 0.82,
+      clearcoat: 0.9,
+    });
+    return { outerMat, innerMat, coreMat };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      materials.outerMat.dispose();
+      materials.innerMat.dispose();
+      materials.coreMat.dispose();
+    };
+  }, [materials]);
 
   useFrame((_, delta) => {
-    const grp = meshRef.current;
+    const grp = groupRef.current;
     if (!grp) return;
     const dt = Math.min(delta, 0.05);
     const s = Math.max(0, (scaleProgressRef.current - 0.8) / 0.2);
     grp.visible = s > 0.001;
     if (!grp.visible) return;
-    grp.scale.set(s, s, s);
+    const targetScale = s * 0.92;
+    grp.scale.set(targetScale, targetScale, targetScale);
     const boost = Math.min(Math.abs(scrollVelocityRef.current) * 5, 2);
-    rotAccRef.current += dt * (0.5 + boost);
-    grp.rotation.z = rotAccRef.current;
+    rotAccRef.current += dt * (0.55 + boost);
+    grp.rotation.y = rotAccRef.current;
+    grp.rotation.x = 0.18;
   });
 
   return (
     <Center>
-      <primitive
-        ref={meshRef}
-        object={metallicClone}
-        scale={[0, 0, 0]}
-        position={[0, 0, 0]}
-        rotation-x={Math.PI / 2}
-      />
+      <group ref={groupRef} scale={[0, 0, 0]} position={[0, 0, 0]}>
+        <mesh geometry={geometries.outerFrame} material={materials.outerMat} />
+        <mesh geometry={geometries.innerRing} material={materials.innerMat} />
+        <mesh geometry={geometries.monogramP} material={materials.coreMat} />
+      </group>
     </Center>
   );
 }
@@ -212,11 +235,58 @@ function CrosshairIcon({ className }: { className: string }) {
 }
 
 const KINETIC_PHRASES = [
-  'Built to convert',
-  'Design with intent',
-  'Engineered clean',
-  'Client-owned builds',
-  'Shipped with care',
+  'Engineered to convert',
+  'Zero template bloat',
+  'Direct with the founder',
+  'Motion with restraint',
+  'Built to outlast',
+];
+
+const STUDIO_INDEX_COLUMNS = [
+  {
+    code: '01',
+    title: 'Teams & Sectors We Build For',
+    items: [
+      {
+        name: 'Local Service & Trades',
+        detail: 'High-trust websites with clear service pages, local SEO structure, and direct booking paths.',
+      },
+      {
+        name: 'E-Commerce & Hardware DTC',
+        detail: 'Fast product showcases and custom React storefronts built to load cleanly on mobile connections.',
+      },
+      {
+        name: 'Technical Founders & SaaS',
+        detail: 'Product launch sites, interactive WebGL storytelling, and crisp component systems that scale.',
+      },
+      {
+        name: 'Architecture & Property',
+        detail: 'Editorial project galleries, responsive typography, and restrained scroll choreography.',
+      },
+    ],
+  },
+  {
+    code: '02',
+    title: 'Phatom Engineering Standards',
+    items: [
+      {
+        name: '100% Client-Owned Assets',
+        detail: 'Your Git repository, Vercel/cloud hosting, and domain stay under your accounts from day one.',
+      },
+      {
+        name: 'Core Web Vitals Discipline',
+        detail: 'Visibility-gated canvases, compressed WebP imagery, and lean semantic HTML for fast paint times.',
+      },
+      {
+        name: 'Targeted Upgrades Available',
+        detail: 'Need stronger landing pages or speed fixes without a full rebuild? We scope surgical upgrades cleanly.',
+      },
+      {
+        name: 'Direct 1:1 Founder Delivery',
+        detail: 'Zero account managers or handoff telephone—you collaborate directly with Godtime Benson.',
+      },
+    ],
+  },
 ];
 
 export function FinaleSection() {
@@ -383,7 +453,7 @@ export function FinaleSection() {
             ))}
           </div>
 
-          {/* 3D Metallic Logo + Swirling Lime FBM Vortex */}
+          {/* 3D Metallic Phatom Hex-P + Swirling Lime FBM Vortex */}
           {isMobile !== null && (
             <div className="absolute inset-0 pointer-events-none">
               <Canvas
@@ -398,10 +468,11 @@ export function FinaleSection() {
                 }}
                 style={{ position: 'absolute', top: 0, left: 0 }}
               >
-                <group scale={isMobile ? 0.5 : 1}>
-                  <ambientLight intensity={1} />
-                  <directionalLight position={[10, 10, 5]} intensity={2} />
-                  <directionalLight position={[-10, -10, -5]} intensity={1} />
+                <group scale={isMobile ? 0.55 : 1}>
+                  <ambientLight intensity={0.9} />
+                  <directionalLight position={[8, 10, 6]} intensity={2.4} color="#ffffff" />
+                  <directionalLight position={[-8, -6, 4]} intensity={1.6} color="#bbfd6a" />
+                  <pointLight position={[0, 0, 3.5]} intensity={1.8} color="#a6f016" />
                   <Suspense fallback={null}>
                     <MetallicFinaleLogo
                       scaleProgressRef={scaleProgressRef}
@@ -416,8 +487,65 @@ export function FinaleSection() {
         </div>
       </div>
 
+      {/* Studio Index & Engineering Standards (Obsidian Architectural Grid) */}
+      <div className="w-full bg-black text-white px-[3vw] max-md:px-[6vw] py-[10vh] border-t border-white/10 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-[6vw]">
+          {STUDIO_INDEX_COLUMNS.map((col) => (
+            <div key={col.code}>
+              <div className="flex items-baseline gap-3 pb-4 border-b border-white/15">
+                <span className="font-mono text-xs text-lime-400 tracking-widest">
+                  [{col.code}]
+                </span>
+                <h3 className="font-display text-3xl md:text-[2.4vw] leading-none uppercase tracking-wide text-white">
+                  {col.title}
+                </h3>
+              </div>
+              <div className="divide-y divide-white/10">
+                {col.items.map((item) => (
+                  <div
+                    key={item.name}
+                    className="py-5 grid grid-cols-1 sm:grid-cols-[12rem_1fr] gap-2 sm:gap-6 items-baseline"
+                  >
+                    <h4 className="font-display text-xl md:text-2xl uppercase tracking-wide text-lime-400">
+                      {item.name}
+                    </h4>
+                    <p className="font-sans text-sm md:text-[0.98vw] text-white/70 leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Direct Studio Footer Meta Strip */}
+        <div className="mt-14 pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-sans uppercase tracking-[0.16em] text-white/50">
+          <span>Phatom Labs — Web Design &amp; Interactive Builds · Founder-Led by Godtime Benson</span>
+          <div className="flex flex-wrap items-center gap-6">
+            <a
+              href="mailto:hello@phatom.dev"
+              className="text-white/80 hover:text-lime-400 transition-colors"
+            >
+              hello@phatom.dev
+            </a>
+            <a
+              href="https://phatom.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-lime-400 transition-colors"
+            >
+              phatom.dev
+            </a>
+            <AppLink href="/contact" className="text-lime-400 hover:text-white transition-colors">
+              Start a Fit Call &rarr;
+            </AppLink>
+          </div>
+        </div>
+      </div>
+
       {/* Monumental PHATOM Footer */}
-      <footer className="w-full bg-black pb-[10vh] pt-0 max-md:pt-[5vh] overflow-clip relative">
+      <footer className="w-full bg-black pb-[12vh] pt-2 max-md:pt-[4vh] overflow-clip relative">
         <p
           ref={brandRef}
           className="text-white text-[29vw] leading-none font-display uppercase text-center select-none"

@@ -53,8 +53,8 @@
   --color-lime-400: #9de500;
   --color-lime-600: #62a400;
   --color-brand-lime: #bbfd6a;
-  --color-brand-dark: #1b1b1b;
-  --color-brand-bg: #f4f4f4;
+  --color-brand-dark: #0e100d;
+  --color-brand-bg: #f2f3ee;
 }
 
 @supports (color: lab(0% 0 0)) {
@@ -80,8 +80,8 @@ html,
 body {
   scrollbar-width: none;
   -ms-overflow-style: none;
-  background-color: #f4f4f4;
-  color: #000;
+  background-color: #f2f3ee;
+  color: #0e100d;
   font-family: var(--font-inter-tight);
 }
 

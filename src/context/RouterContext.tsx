@@ -22,11 +22,11 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const isContact = pathname === '/contact';
     const title = isContact
-      ? 'Book a Fit Call | Phatom Web Design Studio'
-      : 'Phatom | Conversion-Focused Web Design & Interactive Builds';
+      ? 'Scope Your Build | Phatom Labs Web Design Studio'
+      : 'Phatom Labs | Conversion-Focused Web Design & Interactive Builds';
     const description = isContact
-      ? 'Tell us about your website or redesign goals. Work directly with the engineer to scope pricing transparently on a fit call.'
-      : 'Founder-led web design studio crafting conversion-focused websites, targeted site upgrades, design systems, and interactive React & WebGL builds for US & global businesses.';
+      ? 'Share your website goals, timeline, or current URL. Work 1:1 with the founder to scope pricing and architecture transparently.'
+      : 'Phatom Labs is a founder-led web design studio crafting fast, conversion-focused websites, targeted site upgrades, design systems, and interactive React & WebGL builds for US & global teams.';
     const url = isContact ? 'https://labs.phatom.dev/contact' : 'https://labs.phatom.dev/';
 
     document.title = title;

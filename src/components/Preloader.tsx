@@ -35,8 +35,8 @@ export function Preloader() {
       },
     });
 
-    // If on /contact (no 3D model) or assets take >2.8s, finish gracefully
-    const fallbackMs = pathname === '/' ? 2800 : 1200;
+    // If on /contact (no 3D model) or assets take >2.4s, finish gracefully
+    const fallbackMs = pathname === '/' ? 2400 : 550;
     const timer = setTimeout(() => {
       setReadyToFinish(true);
     }, fallbackMs);
@@ -165,12 +165,12 @@ export function Preloader() {
         <div className="flex justify-between items-start">
           <div className="overflow-hidden">
             <span className="animate-text block text-[8vw] md:text-[4vw] font-display font-semibold text-black leading-none">
-              LOADING
+              PHATOM LABS
             </span>
           </div>
           <div className="text-right overflow-hidden">
-            <p className="animate-text text-[3vw] md:text-[1vw] font-sans text-black/60 uppercase tracking-wider">
-              Please wait
+            <p className="animate-text text-[3vw] md:text-[1vw] font-sans text-black/65 uppercase tracking-wider">
+              Founder-Led Studio
             </p>
           </div>
         </div>
@@ -201,13 +201,13 @@ export function Preloader() {
           </div>
           <div className="flex justify-between items-end">
             <div className="overflow-hidden">
-              <p className="animate-text text-[3vw] md:text-[1vw] font-sans text-black/60 uppercase tracking-wider">
-                Preparing experience
+              <p className="animate-text text-[3vw] md:text-[1vw] font-sans text-black/65 uppercase tracking-wider">
+                Calibrating 3D &amp; Motion
               </p>
             </div>
             <div className="text-right overflow-hidden">
               <p className="animate-text text-[4vw] md:text-[1.5vw] font-display text-black">
-                {percent >= 100 ? 'READY' : 'LOADING ASSETS'}
+                {percent >= 100 ? 'ONLINE' : 'INITIALIZING'}
               </p>
             </div>
           </div>

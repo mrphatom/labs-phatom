@@ -4,13 +4,26 @@ import { FallText } from '../components/FallText';
 import { RevealText } from '../components/RevealText';
 import { ParticleButton } from '../components/ParticleButton';
 
+const SCOPE_OPTIONS = [
+  'New Website',
+  'Conversion Upgrade',
+  'Design System',
+  'Interactive Launch',
+];
+
 export function ContactPage() {
+  const [selectedScopes, setSelectedScopes] = useState<string[]>(['New Website']);
   const [form, setForm] = useState({
     Full_Name: '',
     Email: '',
     Phone_Number: '',
     Message: '',
   });
+  const toggleScope = (scope: string) => {
+    setSelectedScopes((prev) =>
+      prev.includes(scope) ? (prev.length > 1 ? prev.filter((s) => s !== scope) : prev) : [...prev, scope]
+    );
+  };
   const [submitting, setSubmitting] = useState(false);
   const [toastType, setToastType] = useState<'success' | 'error' | null>(null);
   const [showToast, setShowToast] = useState(false);
@@ -120,7 +133,7 @@ export function ContactPage() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#f5f5f5] text-black overflow-hidden pb-24">
+    <main className="w-full min-h-screen bg-[#f2f3ee] text-black overflow-hidden pb-28">
       {toastType !== null && (
         <div className="fixed top-8 left-1/2 -translate-x-1/2 z-50">
           <div
@@ -192,26 +205,26 @@ export function ContactPage() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-0">
           <FallText>
             <h1 className="text-[16vw] md:text-[8vw] leading-[0.85] font-display font-semibold uppercase">
-              Ready to build
+              Let&apos;s scope
               <br />
-              <span className="text-lime-400">a site that converts?</span>
+              <span className="text-lime-400">your next build.</span>
             </h1>
           </FallText>
 
           <div className="w-fit md:hidden block">
             <RevealText>
-              <p className="text-base font-sans text-black/70 max-w-[300px]">
-                Tell us about your website or redesign goals. We review your current path and scope
-                pricing transparently on a fit call.
+              <p className="text-base font-sans text-black/70 max-w-[320px]">
+                Share your goals, timeline, or current URL. You&apos;ll get a direct technical
+                review and transparent scope straight from the founder.
               </p>
             </RevealText>
           </div>
 
           <div className="w-fit hidden md:block">
             <RevealText>
-              <p className="text-[3vw] md:text-[1.2vw] font-sans text-black/70 max-w-[300px]">
-                Tell us about your website or redesign goals. We review your current path and scope
-                pricing transparently on a fit call.
+              <p className="text-[3vw] md:text-[1.18vw] font-sans text-black/70 max-w-[340px]">
+                Share your goals, timeline, or current URL. You&apos;ll get a direct technical
+                review and transparent scope straight from the founder.
               </p>
             </RevealText>
           </div>
@@ -239,7 +252,7 @@ export function ContactPage() {
               key={idx}
               className="text-xs md:text-[1vw] font-sans text-black/30 mx-4 md:mx-8 shrink-0"
             >
-              AVAILABLE FOR WEB PROJECTS • FOUNDER-LED STUDIO • SERVING US &amp; GLOBAL CLIENTS
+              PHATOM LABS • CONVERSION WEB DESIGN • REACT &amp; WEBGL BUILDS • CLIENT-OWNED CODE
             </span>
           ))}
         </div>
@@ -343,7 +356,32 @@ export function ContactPage() {
           </div>
 
           <div className="lg:w-1/2 mt-8 lg:mt-0">
-            <form onSubmit={handleSubmit} className="space-y-8 md:space-y-12">
+            <form onSubmit={handleSubmit} className="space-y-8 md:space-y-10">
+              <div>
+                <p className="text-black/50 text-xs md:text-sm font-sans uppercase tracking-wider mb-3">
+                  00 — Engagement Focus
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {SCOPE_OPTIONS.map((scope) => {
+                    const active = selectedScopes.includes(scope);
+                    return (
+                      <button
+                        key={scope}
+                        type="button"
+                        onClick={() => toggleScope(scope)}
+                        aria-pressed={active}
+                        className={`px-4 py-2 text-xs md:text-sm font-sans uppercase tracking-wider font-semibold transition-colors cursor-pointer border ${
+                          active
+                            ? 'bg-[#0e100d] text-[#bbfd6a] border-[#0e100d]'
+                            : 'bg-transparent text-black/70 border-black/20 hover:border-black'
+                        }`}
+                      >
+                        {scope}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               <div>
                 <div className="w-fit">
                   <RevealText>

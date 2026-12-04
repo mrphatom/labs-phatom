@@ -1,15 +1,15 @@
 {
-  "name": "Phatom | Web Design & Interactive Builds",
-  "short_name": "Phatom",
-  "description": "Founder-led web design studio crafting conversion-focused websites, targeted upgrades, design systems, and interactive builds.",
+  "name": "Phatom Labs | Web Design & Interactive Builds",
+  "short_name": "Phatom Labs",
+  "description": "Founder-led web design studio crafting fast, conversion-focused websites, targeted upgrades, design systems, and interactive React & WebGL builds.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090909",
-  "theme_color": "#090909",
+  "background_color": "#0e100d",
+  "theme_color": "#0e100d",
   "icons": [
     {
       "src": "/favicon.ico",
-      "sizes": "32x32",
+      "sizes": "64x64 48x48 32x32 16x16",
       "type": "image/x-icon"
     }
   ]

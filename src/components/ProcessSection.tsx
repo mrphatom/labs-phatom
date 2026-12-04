@@ -22,49 +22,49 @@ interface ProcessNode {
 const PROCESS_NODES: ProcessNode[] = [
   {
     id: 1,
-    heading: 'Review',
-    content: ['• Current Site Audit', '• Conversion Paths', '• Scope & Goals'],
+    heading: '01 · Audit',
+    content: ['• Funnel & UX Teardown', '• Core Web Vitals Check', '• Clear Scope Targets'],
     bgColor: 'bg-[#BBFD6A]',
-    textColor: 'text-[#1b1b1b]',
+    textColor: 'text-[#0e100d]',
     gridArea: 'card1',
   },
   {
     id: 2,
-    heading: 'Map',
-    content: ['• Site Architecture', '• Page Wireframes', '• Visual Direction'],
-    bgColor: 'bg-[#1b1b1b]',
+    heading: '02 · Blueprint',
+    content: ['• Information Architecture', '• Conversion Wireframes', '• Art Direction System'],
+    bgColor: 'bg-[#0e100d]',
     textColor: 'text-[#BBFD6A]',
     gridArea: 'card2',
   },
   {
     id: 3,
-    heading: 'Approve',
-    content: ['• UI/UX Review', '• Transparent Scope', '• Written Sign-off'],
+    heading: '03 · Prototype',
+    content: ['• Interactive UI Flows', '• Fixed Milestones', '• Written Sign-off'],
     bgColor: 'bg-[#BBFD6A]',
-    textColor: 'text-[#1b1b1b]',
+    textColor: 'text-[#0e100d]',
     gridArea: 'card3',
   },
   {
     id: 4,
-    heading: 'Build',
-    content: ['• React & TypeScript', '• Motion & WebGL', '• Service Pages'],
-    bgColor: 'bg-[#1b1b1b]',
+    heading: '04 · Engineer',
+    content: ['• React & TypeScript', '• 60fps Motion & WebGL', '• Semantic SEO Markup'],
+    bgColor: 'bg-[#0e100d]',
     textColor: 'text-white',
     gridArea: 'card4',
   },
   {
     id: 5,
-    heading: 'Launch',
-    content: ['• Controlled QA', '• Client-Owned Deploy', '• Rollback Ready'],
+    heading: '05 · Ship',
+    content: ['• Cross-Device QA', '• Client-Owned Hosting', '• Clean DNS Rollout'],
     bgColor: 'bg-[#BBFD6A]',
-    textColor: 'text-[#1b1b1b]',
+    textColor: 'text-[#0e100d]',
     gridArea: 'card5',
   },
   {
     id: 6,
-    heading: 'Measure',
-    content: ['• Booking Tracking', '• Core Web Vitals', '• Targeted Upgrades'],
-    bgColor: 'bg-[#1b1b1b]',
+    heading: '06 · Optimize',
+    content: ['• Lead Event Tracking', '• Speed Tuning', '• Surgical Iterations'],
+    bgColor: 'bg-[#0e100d]',
     textColor: 'text-[#BBFD6A]',
     gridArea: 'card6',
   },
@@ -369,13 +369,13 @@ function ProcessGraph() {
   };
 
   if (vw === 0) {
-    return <section className="w-full min-h-screen relative bg-zinc-100" />;
+    return <section className="w-full min-h-screen relative bg-[#eceee7]" />;
   }
 
   return (
     <section
       ref={stageRef}
-      className="w-full min-h-screen relative overflow-x-clip bg-zinc-100 py-8 flex items-center justify-center"
+      className="w-full min-h-screen relative overflow-x-clip bg-[#eceee7] py-8 flex items-center justify-center"
       style={{
         minHeight: isCompact ? 'auto' : '100vh',
         paddingTop: isCompact ? 'clamp(40px, 8vh, 80px)' : '0',
@@ -561,7 +561,7 @@ function ProcessGraph() {
         }}
       >
         <ParticleButton className="bg-lime-400" onClick={handleRearrange}>
-          Re-arrange
+          Reset Layout
         </ParticleButton>
       </div>
     </section>
@@ -588,22 +588,22 @@ export function ProcessSection() {
 
         <FallText>
           <h2 className="text-[8vw] max-md:text-[16vw] leading-none font-semibold font-display text-black uppercase">
-            SIX STAGES. ONE <span className="text-lime-400">PROCESS</span>
+            HOW WE <span className="text-lime-400">SHIP</span>
             <br />
-            THAT SHIPS
+            WITHOUT BLOAT
           </h2>
         </FallText>
 
-        <div className="w-full md:w-[35%] ml-auto mt-[5vh] md:mt-0">
+        <div className="w-full md:w-[36%] ml-auto mt-[5vh] md:mt-0">
           <RevealText>
-            <p className="text-[4vw] md:text-[1.3vw] font-sans max-md:leading-tight text-black">
-              Review, map, approve, build, launch, measure. You work directly with the engineer
-              designing and building your site—client-owned accounts, written launch approval, and
-              targeted upgrades when you don&apos;t need a full rebuild.
+            <p className="text-[4vw] md:text-[1.28vw] font-sans max-md:leading-tight text-black">
+              Every project follows six verifiable checkpoints—audit, blueprint, prototype,
+              engineer, ship, and optimize. Drag any stage below to explore how we move from first
+              teardown to client-owned launch without agency middlemen.
             </p>
           </RevealText>
           <AppLink href="/contact">
-            <ParticleButton className="mt-[3vh] bg-lime-400">Book a Fit Call</ParticleButton>
+            <ParticleButton className="mt-[3vh] bg-lime-400">Start a Fit Call</ParticleButton>
           </AppLink>
         </div>
       </div>
