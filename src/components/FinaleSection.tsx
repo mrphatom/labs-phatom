@@ -537,6 +537,14 @@ export function FinaleSection() {
             >
               phatom.dev
             </a>
+            <a
+              href="https://app.phatom.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-lime-400 transition-colors"
+            >
+              app.phatom.dev
+            </a>
             <AppLink href="/contact" className="text-lime-400 hover:text-white transition-colors">
               Start a Fit Call &rarr;
             </AppLink>
