@@ -1,0 +1,216 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AppLink } from '../context/RouterContext';
+import { CurtainTransition } from './CurtainTransition';
+import { FallText } from './FallText';
+import { RevealText } from './RevealText';
+import { ParticleButton } from './ParticleButton';
+import { WorkCardWebGL } from './WorkCardWebGL';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const WORKS = [
+  {
+    title: 'Gadgets Store',
+    tags: 'E-COMMERCE • REACT • STOREFRONT',
+    alt: 'Gadgets Store — responsive React & TypeScript e-commerce storefront designed by Phatom Studio',
+    href: 'https://github.com/mrphatom/GadgetsStore-',
+    src: '/assets/works/2.png',
+    depthMap: '/assets/works/depth2.png',
+    align: 'left' as const,
+    tracking: 'tracking-wide',
+  },
+  {
+    title: 'Haywhy Showroom',
+    tags: 'PROPERTY • MOTION • WEB DESIGN',
+    alt: 'Haywhy Constructions Showroom — property listing website with custom motion choreography',
+    href: 'https://github.com/mrphatom/haywhyconstructions',
+    src: '/assets/works/th1.webp',
+    depthMap: '/assets/works/dep1.png',
+    align: 'right' as const,
+    tracking: '',
+  },
+  {
+    title: 'Orbit Utility',
+    tags: 'INTERACTIVE • CANVAS • UI',
+    alt: 'Orbit Utility — minimalist radial focal web application built with HTML5 Canvas and Tailwind CSS',
+    href: 'https://github.com/mrphatom/orbittimer',
+    src: '/assets/works/th2.png',
+    depthMap: '/assets/works/dep2.png',
+    align: 'left' as const,
+    tracking: 'tracking-wide',
+  },
+  {
+    title: 'Phatom Studio',
+    tags: 'WEB DESIGN • SYSTEMS • 3D',
+    alt: 'Phatom Studio — founder-led web design, design systems, and interactive 3D engineering portfolio',
+    href: 'https://phatom.dev/',
+    src: '/assets/works/th3.png',
+    depthMap: '/assets/works/dep3.png',
+    align: 'right' as const,
+    tracking: '',
+  },
+];
+
+export function FeaturedWorkSection() {
+  const dialTriggerRef = useRef<HTMLDivElement>(null);
+  const majorTicksRef = useRef<(HTMLDivElement | null)[]>([]);
+  const minorTicksRef = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const triggerEl = dialTriggerRef.current;
+    if (!triggerEl) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: triggerEl,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.2,
+        },
+      });
+
+      for (let h = 0; h < 12; h++) {
+        const major = majorTicksRef.current[h];
+        if (major) {
+          tl.to(major, { opacity: 1, duration: 0.05 }, h * 0.08);
+        }
+        for (let m = 1; m <= 4; m++) {
+          const minor = minorTicksRef.current[h * 5 + m];
+          if (minor) {
+            tl.to(minor, { opacity: 1, duration: 0.02 }, h * 0.08 + m * 0.012);
+          }
+        }
+      }
+    });
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="w-full" id="work">
+      <div className="-mt-[30vh] pointer-events-none relative z-[100]">
+        <CurtainTransition variant="lime" />
+      </div>
+
+      <div className="h-fit pb-[10vh] relative overflow-clip w-full bg-lime-400 px-0 max-md:px-[6vw]">
+        <FallText variant="black">
+          <h2 className="text-[16vw] text-center md:text-[8vw] leading-none font-semibold font-display uppercase">
+            FEATURED WORK
+          </h2>
+        </FallText>
+
+        <div className="w-full relative mt-[10vw] px-[10vw] max-md:px-0">
+          {/* Sticky 60-tick radial clock dial & diagonal hairlines */}
+          <div ref={dialTriggerRef} className="w-full h-full absolute top-0 left-0 pointer-events-none">
+            <div className="h-screen overflow-clip w-full sticky inset-0 flex items-center justify-center">
+              <div className="h-px w-full bg-white/50 absolute top-1/2 -translate-y-1/2 left-0" />
+              <div className="h-px w-[200vmax] -rotate-25 max-md:-rotate-45 bg-white/50 absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2" />
+
+              <div className="relative w-[40vmax] h-[40vmax]">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <div
+                    key={`major-${i}`}
+                    ref={(el) => {
+                      majorTicksRef.current[i] = el;
+                    }}
+                    className="absolute w-[0.25vmax] h-[2.5vmax] bg-white origin-bottom"
+                    style={{
+                      left: '50%',
+                      top: 0,
+                      opacity: 0.3,
+                      transform: `translateX(-50%) rotate(${i * 30}deg)`,
+                      transformOrigin: '50% 20vmax',
+                    }}
+                  />
+                ))}
+                {Array.from({ length: 60 }).map((_, i) => (
+                  <div
+                    key={`minor-${i}`}
+                    ref={(el) => {
+                      minorTicksRef.current[i] = el;
+                    }}
+                    className="absolute bg-white origin-bottom"
+                    style={{
+                      width: i % 5 === 0 ? '0px' : '0.12vmax',
+                      height: i % 5 === 0 ? '0px' : '1.25vmax',
+                      left: '50%',
+                      top: '1vmax',
+                      opacity: 0.3,
+                      transform: `translateX(-50%) rotate(${i * 6}deg)`,
+                      transformOrigin: '50% 19vmax',
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Staggered Work Cards */}
+          {WORKS.map((work, idx) => (
+            <div
+              key={work.title}
+              className={`w-[35vw] relative z-10 max-md:w-full ${
+                work.align === 'right' ? 'ml-auto' : ''
+              } ${idx === 0 ? 'mt-[5vh] md:mt-[10vh]' : 'mt-0 max-md:mt-[5vh]'}`}
+            >
+              <a
+                href={work.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block ourwork rounded-[2vw] md:rounded-[1vw] max-md:h-[35vh] h-[25vw] overflow-hidden"
+              >
+                <WorkCardWebGL
+                  src={work.src}
+                  depthMap={work.depthMap}
+                  alt={work.alt}
+                  className="w-full h-full"
+                />
+              </a>
+              <div className="mt-4 px-2 w-full flex justify-between items-center">
+                <FallText variant="black">
+                  <h3
+                    className={`text-[2vw] max-md:text-[6vw] ${work.tracking} font-semibold font-display uppercase`}
+                  >
+                    {work.title}
+                  </h3>
+                </FallText>
+                <RevealText variant="black">
+                  <p className="text-[1.3vw] max-md:text-[4vw] font-sans text-black mt-1">
+                    {work.tags}
+                  </p>
+                </RevealText>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Curiosity CTA Block */}
+        <div className="w-full mt-[10vw] px-[3vw] max-md:px-0 relative z-[110]">
+          <FallText variant="black">
+            <h2 className="text-[12vw] md:text-[8vw] w-full md:w-[50%] leading-none font-semibold font-display uppercase">
+              Every site we ship is engineered to convert
+            </h2>
+          </FallText>
+
+          <div className="w-full md:w-[35%] ml-auto mt-[5vh] md:mt-0">
+            <RevealText variant="black">
+              <p className="text-[4vw] md:text-[1.3vw] font-sans max-md:leading-tight text-black">
+                Whether you need a fresh conversion-focused website or targeted upgrades to your
+                existing service pages, we map the path cleanly before writing a line of code.
+                One point of contact from first review to launch.
+              </p>
+            </RevealText>
+            <AppLink href="/contact">
+              <ParticleButton className="mt-[3vh] bg-black text-white">Start Your Site</ParticleButton>
+            </AppLink>
+          </div>
+        </div>
+
+        <div className="w-full h-[10vh]" />
+      </div>
+    </section>
+  );
+}
